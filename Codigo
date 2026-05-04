@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class Codigo1_NuevoProfe {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Ingrese la cantidad de estudiantes: ");
+        int n = sc.nextInt();
+
+        // Declaración de arreglos
+        String[] nombres = new String[n];
+        int[] codigos = new int[n];
+        double[] notas = new double[n];
+        boolean[] aprobados = new boolean[n];
+
+        // Registro de datos
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEstudiante " + (i + 1));
+            sc.nextLine(); // Limpiar buffer
+            System.out.print("Nombre: ");
+            nombres[i] = sc.nextLine();
+            System.out.print("Código: ");
+            codigos[i] = sc.nextInt();
+            System.out.print("Nota final (0.0 - 5.0): ");
+            notas[i] = sc.nextDouble();
+            aprobados[i] = notas[i] >= 3.0;
+        }
+
+        // Cálculos y Procesamiento
+        double suma = 0, notaAlta = notas[0];
+        int contAprobados = 0;
+
+        System.out.println("\n--- Lista de Estudiantes ---");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Cód: " + codigos[i] + " | " + nombres[i] + " | Nota: " + notas[i] + " | " + (aprobados[i] ? "APROBADO" : "REPROBADO"));
+            
+            suma += notas[i];
+            if (aprobados[i]) contAprobados++;
+            if (notas[i] > notaAlta) notaAlta = notas[i];
+        }
+
+        System.out.println("\n--- Estadísticas ---");
+        System.out.println("Promedio del grupo: " + (suma / n));
+        System.out.println("Total aprobados: " + contAprobados);
+        System.out.println("Nota más alta: " + notaAlta);
+
+        // Búsqueda por código
+        System.out.print("\nIngrese código a buscar: ");
+        int buscarCod = sc.nextInt();
+        boolean encontrado = false;
+        for (int i = 0; i < n; i++) {
+            if (codigos[i] == buscarCod) {
+                System.out.println("Encontrado: " + nombres[i] + " - Nota: " + notas[i]);
+                encontrado = true;
+                break;
+            }
+        }
+        if (!encontrado) System.out.println("Estudiante no encontrado.");
+    }
+}

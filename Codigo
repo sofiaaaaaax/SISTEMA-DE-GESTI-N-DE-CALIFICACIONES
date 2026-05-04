@@ -7,13 +7,11 @@ public class Codigo1_NuevoProfe {
         System.out.print("Ingrese la cantidad de estudiantes: ");
         int n = sc.nextInt();
 
-        // Declaración de arreglos
         String[] nombres = new String[n];
         int[] codigos = new int[n];
         double[] notas = new double[n];
         boolean[] aprobados = new boolean[n];
 
-        // Registro de datos
         for (int i = 0; i < n; i++) {
             System.out.println("\nEstudiante " + (i + 1));
             sc.nextLine(); // Limpiar buffer
@@ -26,7 +24,6 @@ public class Codigo1_NuevoProfe {
             aprobados[i] = notas[i] >= 3.0;
         }
 
-        // Cálculos y Procesamiento
         double suma = 0, notaAlta = notas[0];
         int contAprobados = 0;
 
@@ -44,7 +41,6 @@ public class Codigo1_NuevoProfe {
         System.out.println("Total aprobados: " + contAprobados);
         System.out.println("Nota más alta: " + notaAlta);
 
-        // Búsqueda por código
         System.out.print("\nIngrese código a buscar: ");
         int buscarCod = sc.nextInt();
         boolean encontrado = false;
